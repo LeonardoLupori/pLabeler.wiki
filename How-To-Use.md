@@ -1,6 +1,4 @@
-# How To Use
-
-## Content
+# Content
 1. [Create a new Project](#create-a-new-project)
 2. [Add images to the project](#add-images-to-the-project)
 3. [Labeling Images](#labeling-images)
@@ -9,14 +7,14 @@
 6. [Export a labeled Dataset](#export-a-labeled-dataset)
 
 
-## Create a new Project
+# Create a new Project
 
-## Add images to the project
+# Add images to the project
 
-## Labeling Images
+# Labeling Images
 
-## How do I save?
+# How do I save?
 
-## Load an existing project
+# Load an existing project
 
-## Export a labeled Dataset
+# Export a labeled Dataset
