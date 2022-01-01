@@ -28,9 +28,29 @@ You can create a new project following these steps:
 > - one additional folder is created every time you decide to export the labeled images in a dataset.
 
 # Add images to the project
+You can add images to the project either from **image files** _(jpg, png or tiff)_ or from a **video**:
+### from images
+1. Select `File -> Add images to current Project -> from files`
+2. Browse to the location of the images that you want to add
+3. Select one or multiple images and hit Open.
 
+### from a movie
+You can automatically extract frames for labeling from a video file.  
+1. Select `File -> Add images to current Project -> from video`
+2. Browse to the location of the video that you want to extract frames from
+3. Select it and hit Open.
+
+There are two modes for extracting frames from a movie:
+- **Random sample**: extracts a set number of frames randomly from the movie. This method is very fast, but will often miss frames showing low-probability events like blinking or slight movements.
+- **PCA-Based**: extracts a set number of frames, making sure that they are as different as possible from one another. This method usually catches low-probability events in the video, but it's slower.
+
+After you added some images they will show in the display window and you can go through them by pressing the `Prev Image` and `Next Image` buttons or alternatively the keyboard shortcuts `A` and `D` to go back and forward respectively.
+
+Images will also be copied in the `images` folder inside the project folder.
 
 # Labeling Images
+
+
 
 # How do I save?
 
