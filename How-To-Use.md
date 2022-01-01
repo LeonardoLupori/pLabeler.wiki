@@ -50,6 +50,21 @@ Images will also be copied in the `images` folder inside the project folder.
 
 # Labeling Images
 
+The process of labeling consists of creating two sets of annotations for each image: a **pupil label** and an **eye bounding-box**. 
+The pupil label is essential to train the network to segment properly the pupil in new images, while the eye bounding box is used to correctly guess the **scale** of the image so that we can resize it properly during the export phase.
+
+### Pupil label
+1. Navigate to the image that you want to label and click the `Draw Pupil` button or hit the `E` keyboard shortcut;
+2. In the display window you can **click-and-drag** to create an ellipse;
+3. **Move**, **Rotate** and **Adjust** the ellipse until it is matching the pupil underneath;
+4. Hit `Enter` to confirm the label or `Backspace` to clear it
+
+### Eye Bounding box
+1. Navigate to the image that you want to label and click the `Draw BBox` button or hit the `Q` keyboard shortcut;
+2. In the display window, you can **click-and-drag** to create a square that contains the eye;  
+To make labeling faster, once you hit `Q`, the starting bounding box is in the same location as the last one drawn. This feature makes it much faster to draw bounding boxes for a series of images acquired from the same head-fixation context, since the position of the eye should be constant.
+3. **Move**, and **Adjust** the square until you are satisfied with the result;
+4. Hit `Enter` to confirm the label or `Backspace` to clear it
 
 
 # How do I save?
