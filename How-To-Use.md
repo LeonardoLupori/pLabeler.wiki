@@ -50,25 +50,68 @@ Images will also be copied in the `images` folder inside the project folder.
 
 # Labeling Images
 
-The process of labeling consists of creating two sets of annotations for each image: a **pupil label** and an **eye bounding-box**. 
+The process of labeling consists of creating two sets of annotations for each image: 
+1. a **pupil label** and 
+2. an **eye bounding-box**
+
 The pupil label is essential to train the network to segment properly the pupil in new images, while the eye bounding box is used to correctly guess the **scale** of the image so that we can resize it properly during the export phase.
 
-### Pupil label
+## Pupil label
+![pupil_2](https://user-images.githubusercontent.com/39329654/147875068-26c88f44-fa5d-4d0c-bc36-baad4dd83e0c.gif)
 1. Navigate to the image that you want to label and click the `Draw Pupil` button or hit the `E` keyboard shortcut;
 2. In the display window you can **click-and-drag** to create an ellipse;
 3. **Move**, **Rotate** and **Adjust** the ellipse until it is matching the pupil underneath;
 4. Hit `Enter` to confirm the label or `Backspace` to clear it
 
-### Eye Bounding box
+## Eye Bounding box
+![bbox](https://user-images.githubusercontent.com/39329654/147875118-0c4ef20b-aae9-4a4e-af41-4ed1daeea35f.gif)
 1. Navigate to the image that you want to label and click the `Draw BBox` button or hit the `Q` keyboard shortcut;
 2. In the display window, you can **click-and-drag** to create a square that contains the eye;  
-To make labeling faster, once you hit `Q`, the starting bounding box is in the same location as the last one drawn. This feature makes it much faster to draw bounding boxes for a series of images acquired from the same head-fixation context, since the position of the eye should be constant.
+To make labeling faster, once you hit `Q`, the starting bounding box is in the same location as the last one drawn. This feature makes it much faster to draw bounding boxes for a series of images acquired from the same head-fixation context since the position of the eye should be constant.
 3. **Move**, and **Adjust** the square until you are satisfied with the result;
 4. Hit `Enter` to confirm the label or `Backspace` to clear it
 
+## Image Adjustments
+In order to make labeling easier, it is possible to perform some basic adjustments to the current image. The settings are in the `Image Adjustments` panel.
+
+- **Invert image**: inverts the luminance values of the current image
+- **Contrast regulation**: 
+  - **Automatic contrast**: Contrast is automatically regulated.
+    - Best Fit: white and black levels are set so that a small fraction of the pixels are saturated, but guarantees better stretch of the histogram
+    - Min/Max: white and black levels are set to maximum and minimum intensity values in the image
+  - **Manual Contrast**: **Black** and **White** sliders control the black level and the white level of the image.
+
+## Image flagging
+Images can be dragged with 2 different flags:
+- **Blink**: for images that contain a blinking or a partial blinking event  
+You can flag/unflag images as blinks by using the `B` keyboard shortcut.
+- **Rejected**: for images that are not suitable for labeling and have to be excluded from the process  
+You can flag/unflag images as blinks by using the `X` keyboard shortcut.
 
 # How do I save?
+There is no need to save the project.  
+pLabeler automatically updates files in the project folder after every interaction. For example: 
+- after adding new images to the project, a copy of each image is added to the `images` folder
+- after drawing a new pupil label, a .png image of the label is automatically added to the `labels` folder
+
+This means that you can stop labeling any time you want and resume from where you left by loading one existing project.
 
 # Load an existing project
 
+You can load an existing project by using the **Load Project** function in `File -> Load Project` or by using the keyboard shortcut `Ctrl + L`
+
+![loadProject](https://user-images.githubusercontent.com/39329654/147874002-db1261b8-fe74-41e9-ba61-af5e1a9f23fe.png)
+
+Browse for the `pLabelerProject.xml` file inside the folder of the project you would like to load and select `Open`.  
+The Project will be loaded and you can resume labeling. 
+
 # Export a labeled Dataset
+
+Yo can export a labeled dataset with a folder structure compatible for training a [MEYE](https://www.pupillometry.it/) model by using the **Export dataset** function in `File -> Export Labeled Images`
+
+![exportDataset](https://user-images.githubusercontent.com/39329654/147874527-ef929bae-1cd1-4b92-b135-fdc69220033c.png)
+
+**NOTE!** pLabeler will export only images that satisfy **all** these criteria:  
+1. Have a label for the pupil
+2. Have a label for the eye bounding box
+3. Have not been flagged as _rejected_
