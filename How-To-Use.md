@@ -82,11 +82,13 @@ In order to make labeling easier, it is possible to perform some basic adjustmen
   - **Manual Contrast**: **Black** and **White** sliders control the black level and the white level of the image.
 
 ## Image flagging
-Images can be dragged with 2 different flags:
+Images can be flagged with 2 different flags:
 - **Blink**: for images that contain a blinking or a partial blinking event  
-You can flag/unflag images as blinks by using the `B` keyboard shortcut.
+You can flag/unflag images as blinks by using the `B` keyboard shortcut.  
+An image flagged as a blink will have the _blink_ keyword colored **green** in the top left corner.
 - **Rejected**: for images that are not suitable for labeling and have to be excluded from the process  
-You can flag/unflag images as blinks by using the `X` keyboard shortcut.
+You can flag/unflag images as blinks by using the `X` keyboard shortcut.  
+An image flagged as a rejected will have the _rejected_ keyword colored **red** in the middle.
 
 # How do I save?
 There is no need to save the project.  
