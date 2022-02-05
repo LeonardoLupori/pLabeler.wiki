@@ -114,6 +114,6 @@ Yo can export a labeled dataset with a folder structure compatible for training 
 ![exportDataset](https://user-images.githubusercontent.com/39329654/147874527-ef929bae-1cd1-4b92-b135-fdc69220033c.png)
 
 **NOTE!** pLabeler will export only images that satisfy **all** these criteria:  
-1. Have a label for the pupil
+1. Have a label for the pupil OR are flagged as _blink_
 2. Have a label for the eye bounding box
 3. Have not been flagged as _rejected_
