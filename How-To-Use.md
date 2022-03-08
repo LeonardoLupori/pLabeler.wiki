@@ -87,7 +87,7 @@ Images can be flagged with 2 different flags:
 You can flag/unflag images as blinks by using the `B` keyboard shortcut.  
 An image flagged as a blink will have the _blink_ keyword colored **green** in the top left corner.
 - **Rejected**: for images that are not suitable for labeling and have to be excluded from the process  
-You can flag/unflag images as blinks by using the `X` keyboard shortcut.  
+You can flag/unflag images as rejected by using the `X` keyboard shortcut.  
 An image flagged as a rejected will have the _rejected_ keyword colored **red** in the middle.
 
 # How do I save?
